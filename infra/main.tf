@@ -21,9 +21,9 @@ resource "azurerm_container_app" "web" {
 
 
   ingress {
-    external_enabled           = true            
-    target_port                = var.target_port 
-    allow_insecure_connections = false           
+    external_enabled           = true
+    target_port                = var.target_port
+    allow_insecure_connections = false
 
     traffic_weight {
       latest_revision = true
@@ -31,7 +31,7 @@ resource "azurerm_container_app" "web" {
     }
   }
 
-  
+
 
   template {
     # Scale to zero when idle

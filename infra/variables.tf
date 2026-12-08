@@ -13,7 +13,7 @@ variable "prefix" {
 variable "image" {
   description = "Container image to run."
   type        = string
-  default = "mcr.microsoft.com/k8se/quickstart:latest"
+  default     = "mcr.microsoft.com/k8se/quickstart:latest"
 }
 
 variable "target_port" {
