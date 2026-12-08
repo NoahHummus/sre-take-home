@@ -1,5 +1,5 @@
 
-# Application RG is managed outside of terraform in scripts/bootstrap.sh 
+# Application RG is managed outside of terraform in scripts/bootstrap-tfstate.sh 
 # Why: 
 data "azurerm_resource_group" "main" {
   name = "rg-${var.prefix}"

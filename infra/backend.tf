@@ -8,7 +8,7 @@ terraform {
     }
   }
 
-  # State lives in the azure storage account/container provisioned by bootstrap.sh. 
+  # State lives in the azure storage account/container provisioned by bootstrap-tfstate.sh. 
   backend "azurerm" {
     container_name   = "tfstate"
     key              = "webapp.tfstate" # the blob name inside the container
