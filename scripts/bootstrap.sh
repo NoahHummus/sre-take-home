@@ -8,8 +8,8 @@
 #
 # Usage:
 #   az login
-#   SA=<globally-unique-name> ./scripts/bootstrap-state.sh
-#   SA=tfstate$RANDOM ./scripts/bootstrap-state.sh
+#   SA=<globally-unique-name> ./scripts/bootstrap.sh
+#   SA=tfstate$RANDOM ./scripts/bootstrap.sh
 set -euo pipefail
 
 SA="${SA:?Set SA to a globally unique storage account name (3-24 lowercase letters/digits)}"
