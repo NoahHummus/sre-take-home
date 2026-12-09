@@ -1,0 +1,24 @@
+# Prometheus agent config for the sidecar container. Rendered by Terraform's templatefile()
+# and mounted into the container as a file/secret
+#
+#   Values filled in by templatefile() in main.tf: remote_write_url, username
+
+
+global:
+  scrape_interval: 30s
+  external_labels:
+    app: web
+
+scrape_configs:
+  - job_name: web
+    static_configs:
+      - targets: ["localhost:8080"]
+  # SCALE TODO: Add replica label when replica > 1
+
+# url & username are more identifiers than secrets. Still kept as secrets, but will be rendered and shown in terraform state.
+remote_write:
+  - url: ${remote_write_url} 
+    basic_auth:
+      username: "${username}" 
+      # The token is a separate app secret, mounted next to this file where it is read from. Keeps Rendered YML clear of the most sensitive secret
+      password_file: /etc/prometheus/grafana-cloud-token
