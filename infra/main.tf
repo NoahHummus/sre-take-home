@@ -6,6 +6,7 @@ locals {
   prom_agent_config = templatefile("${path.module}/prometheus-agent.yml.tftpl", {
     remote_write_url = var.grafana_cloud_prom_url
     username         = var.grafana_cloud_prom_user
+    metrics_port     = var.metrics_port
   })
 }
 

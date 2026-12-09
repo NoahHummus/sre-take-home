@@ -1,7 +1,7 @@
 # Prometheus agent config for the sidecar container. Rendered by Terraform's templatefile()
 # and mounted into the container as a file/secret
 #
-#   Values filled in by templatefile() in main.tf: remote_write_url, username
+#   Values filled in by templatefile() in main.tf: remote_write_url, username, metrics_port
 
 
 global:
@@ -12,7 +12,7 @@ global:
 scrape_configs:
   - job_name: web
     static_configs:
-      - targets: ["localhost:8080"]
+      - targets: ["localhost:${metrics_port}"]
   # SCALE TODO: Add replica label when replica > 1
 
 # url & username are more identifiers than secrets. Still kept as secrets, but will be rendered and shown in terraform state.

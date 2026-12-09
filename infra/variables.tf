@@ -22,6 +22,12 @@ variable "target_port" {
   default     = 8080
 }
 
+variable "metrics_port" {
+  description = "Port the app serves /metrics on. Not exposed by ingress; only the prom-agent sidecar scrapes it over localhost. Sample web app is hard-coded to 9091."
+  type        = number
+  default     = 9091
+}
+
 # Grafana Cloud: stack → Prometheus → Details ("Sending metrics" section).
 variable "grafana_cloud_prom_url" {
   description = "Grafana Cloud Prometheus remote-write URL, ending in /api/prom/push."
