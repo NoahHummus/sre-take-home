@@ -24,6 +24,7 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
 # distroless/static: no shell or package manager, includes CA certs, runs as non-root.
 FROM gcr.io/distroless/static-debian12:nonroot
 COPY --from=build /out/web /web
-EXPOSE 8080
+EXPOSE 8080 
+EXPOSE 9091
 USER nonroot:nonroot
 ENTRYPOINT ["/web"]

@@ -61,10 +61,16 @@ func instrument(route string, next http.HandlerFunc) http.HandlerFunc {
 	}
 }
 
-const bgColor = "#617385"
+const (
+	bgColor     = "#617385"
+	appAddr     = ":8080"
+	metricsAddr = ":9091"
+)
 
-func main() {
-	http.HandleFunc("/", instrument("/", func(w http.ResponseWriter, r *http.Request) {
+// newAppMux serves the public site. It deliberately has no /metrics route.
+func newAppMux() *http.ServeMux {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/", instrument("/", func(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintf(w, `<!DOCTYPE html>
 <html>
 <head><title>Welcome!</title></head>
@@ -73,8 +79,20 @@ func main() {
 </body>
 </html>`, bgColor)
 	}))
+	return mux
+}
 
-	http.Handle("/metrics", promhttp.Handler())
+// newMetricsMux serves Prometheus metrics on the internal port.
+func newMetricsMux() *http.ServeMux {
+	mux := http.NewServeMux()
+	mux.Handle("/metrics", promhttp.Handler())
+	return mux
+}
 
-	log.Fatal(http.ListenAndServe(":8080", nil))
+func main() {
+	// If either server stops, exit so the container restarts instead of running half-broken.
+	go func() {
+		log.Fatal(http.ListenAndServe(metricsAddr, newMetricsMux()))
+	}()
+	log.Fatal(http.ListenAndServe(appAddr, newAppMux()))
 }
