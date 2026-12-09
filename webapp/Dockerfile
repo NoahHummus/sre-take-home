@@ -13,9 +13,10 @@ RUN go mod download
 COPY . .
 
 # TARGETOS/TARGETARCH are set by buildx from --platform, so the same Dockerfile
-# builds arm64 locally on a Mac and amd64 for Azure.
-ARG TARGETOS=linux
-ARG TARGETARCH=arm64
+# builds arm64 locally on a Mac and amd64 for Azure. 
+# declare without defaults, to not override CI
+ARG TARGETOS
+ARG TARGETARCH
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
     go build -trimpath -ldflags="-s -w" -o /out/web .
 
