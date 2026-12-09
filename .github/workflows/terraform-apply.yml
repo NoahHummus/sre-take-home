@@ -30,9 +30,12 @@ jobs:
       ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
       ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
       ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-      TF_VAR_subscription_id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}   # terraform.tfvars is not committed
+      TF_VAR_subscription_id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}   # kept out of the committed terraform.tfvars
+      TF_VAR_grafana_cloud_prom_url: ${{ secrets.GRAFANA_CLOUD_PROM_URL }}
+      TF_VAR_grafana_cloud_prom_user: ${{ secrets.GRAFANA_CLOUD_PROM_USER }}
+      TF_VAR_grafana_cloud_token: ${{ secrets.GRAFANA_CLOUD_TOKEN }}
       TF_IN_AUTOMATION: "true" # tell TF it's running inside a script/pipeline
-      TF_INPUT: "false" # Supress/disable prompts
+      TF_INPUT: "false" # Suppress/disable prompts
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1

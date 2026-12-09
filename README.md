@@ -1,5 +1,21 @@
 # sre-take-home
 
+## Quick setup TLDR
+
+```sh
+az login
+gh auth login
+
+SA=tfstate$RANDOM ./scripts/bootstrap-tfstate.sh
+./scripts/bootstrap-ci.sh
+./scripts/bootstrap-github.sh
+
+# Values from grafana.com → your stack → Prometheus → Details
+gh secret set GRAFANA_CLOUD_TOKEN --env production
+gh secret set GRAFANA_CLOUD_PROM_URL --env production
+gh secret set GRAFANA_CLOUD_PROM_USER --env production
+```
+
 ## Setup
 
 Run these once, in order. Each script is safe to re-run.
@@ -90,3 +106,20 @@ To do it by hand instead:
    ```
 
 Check: **Settings → Environments → production** shows you as reviewer, a `main` branch rule and 3 secrets.
+
+
+### 4. Grafana Prometheus Setup
+
+Sign up at grafana.com and create a stack on the free tier.
+grafana.com → My Account → your stack → Prometheus → Details. Note the remote write endpoint (https://prometheus-prod-….grafana.net/api/prom/push), the username / instance ID (a number) and the token/password.
+
+The token only needs the `metrics:write` scope. Create it from an access policy with just that scope instead of using a broader admin token.
+
+Add these as `production` environment secrets (`gh` prompts for each value):
+```
+gh secret set GRAFANA_CLOUD_TOKEN --env production
+gh secret set GRAFANA_CLOUD_PROM_URL --env production
+gh secret set GRAFANA_CLOUD_PROM_USER --env production
+```
+
+
