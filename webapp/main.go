@@ -62,7 +62,7 @@ func instrument(route string, next http.HandlerFunc) http.HandlerFunc {
 }
 
 const (
-	bgColor     = "thisShouldFail"
+	bgColor     = "#e60f0f"
 	appAddr     = ":8080"
 	metricsAddr = ":9091"
 )
