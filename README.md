@@ -160,3 +160,37 @@ and
 and
 sum(increase(http_request_duration_seconds_count{job="web"}[1h])) > 100
 ```
+
+## Improvements
+
+- Support plan in PR comment before merge to prod
+- Implement dev/prod/staging environments
+- Implement hardening on web server (timeouts and security headers)
+- Implement proper unit test coverage, and integration tests as app expands
+- Implement container security scanner in CI
+- Implement WAF in front of ingress
+- Implement custom domain with certificate
+- Implement better Prometheus metrics. Support tenant/customer labels, customer dashboard
+- Implement multiple revisions supporting slow rollout upgrades
+- Implement Azure health checks
+- Implement Log Analytics workspace, or log collection stack
+- Implement Prometheus alerts, with on-call paging integration
+- Proxy metrics/data
+- Refine SLI/SLO/SLA as app develops, ensuring metrics/alerts adapt
+- Expose source IP for application logs
+
+## Decisions (in caveman speak)
+
+- Why App containers?
+- Why Terraform?
+- Why GitHub registry?
+- Why OIDC?
+- Why Prometheus?
+- Why replica min/max?
+- Why revisions single?
+- Why no lower environments?
+- Why cloud Grafana?
+- Why no log solution?
+- Why RG outside Terraform
+- Why bootstrap scripts over Terraform
+- What about secrets?
